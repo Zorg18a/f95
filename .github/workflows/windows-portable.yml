@@ -1,0 +1,82 @@
+name: "Windows portable"
+
+on:
+  # A push with this marker builds only Windows.  This keeps routine pushes
+  # from starting the much larger multi-platform release matrix.
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows-portable:
+    name: "Windows portable (x64)"
+    if: "github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '+ WINDOWS BUILD')"
+    runs-on: "windows-2022"
+    permissions:
+      contents: read
+
+    steps:
+      - name: "Set git to use LF"
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: "Checkout source"
+        uses: "actions/checkout@v6"
+
+      - name: "Setup Python"
+        uses: "actions/setup-python@v6"
+        with:
+          python-version: "3.12.10"
+
+      - name: "Setup cx_Freeze"
+        env:
+          CIBUILDWHEEL: "1"
+        shell: bash
+        run: |
+          python -m pip install -U 'git+https://github.com/anthony-tuininga/cx_Logging.git@v3.2.1'
+          python -m pip install -U 'git+https://github.com/marcelotduarte/cx_Freeze.git@8.7.0'
+
+      - name: "Install requirements"
+        run: |
+          python -m pip install -U -r ./requirements.txt
+
+      - name: "Check Python sources"
+        run: |
+          python -m compileall -q ./common ./external ./modules ./browser ./indexer
+          python -m py_compile ./main.py ./main-debug.py ./indexer-main.py ./setup.py
+
+      - name: "Build Windows application"
+        run: |
+          python ./setup.py build
+          if (-not (Test-Path ./dist)) { New-Item -ItemType Directory ./dist | Out-Null }
+          Move-Item ./build/exe.*/ ./dist/
+
+      - name: "Bundle texture tools (Windows)"
+        shell: bash
+        run: |
+          curl -L -o astcenc-x64.zip https://github.com/ARM-software/astc-encoder/releases/download/5.7.0/astcenc-5.7.0-windows-x64.zip
+          curl -L -o astcenc-arm64.zip https://github.com/ARM-software/astc-encoder/releases/download/5.7.0/astcenc-5.7.0-windows-arm64.zip
+          7z x astcenc-x64.zip
+          7z x astcenc-arm64.zip
+          mkdir -p ./dist/lib/astcenc/
+          mv ./bin/astcenc-avx2.exe ./dist/lib/astcenc
+          mv ./bin/astcenc-sse2.exe ./dist/lib/astcenc
+          mv ./bin/astcenc-neon.exe ./dist/lib/astcenc
+          curl -L -o compressonatorcli.zip https://github.com/GPUOpen-Tools/compressonator/releases/download/V4.5.52/compressonatorcli-4.5.52-win64.zip
+          7z x compressonatorcli.zip
+          rm -rf compressonatorcli-*/documents compressonatorcli-*/images
+          mv ./compressonatorcli-*/ ./dist/lib/compressonator/
+
+      - name: "Zip portable application"
+        shell: bash
+        run: |
+          cd ./dist/
+          7z a ../f95-Windows-Portable.zip .
+
+      - name: "Upload portable application"
+        uses: "actions/upload-artifact@v7"
+        with:
+          name: "f95-Windows-Portable-Artifact"
+          path: "./f95-Windows-Portable.zip"
+          compression-level: 0
+          if-no-files-found: error
