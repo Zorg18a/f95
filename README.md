@@ -1,3 +1,7 @@
+> **Русская локализация:** в этом форке интерфейс полностью переведён на русский язык.
+> Что переведено, как включить и как получить русскую сборку из официального релиза —
+> см. [README.ru.md](README.ru.md) и [docs/LOCALIZATION.ru.md](docs/LOCALIZATION.ru.md).
+
 # F95Checker
 
 An update checker and library tool for (NSFW) games on the [F95zone](https://f95zone.to/) platform.

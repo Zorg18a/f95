@@ -187,10 +187,14 @@ class Language:
         self.sources[source] = translation
         if PLACEHOLDER_RE.search(source):
             template = Template(source, translation, len(self.generic_templates))
-            if template.dynamic_start:
+            head = source.split("{", 1)[0]
+            if template.dynamic_start or " " not in head:
+                # Either the string starts with a value, or a value sits inside
+                # the first word ("Thread{0} not found"): the first word of the
+                # incoming text is not a reliable lookup key for these.
                 self.generic_templates.append(template)
             else:
-                first_word = source.split(maxsplit=1)[0].lower()
+                first_word = head.split(maxsplit=1)[0].lower()
                 self.templates.setdefault(first_word, []).append(template)
         else:
             self.strings[source] = translation  # type: ignore[assignment]

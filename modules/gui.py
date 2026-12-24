@@ -1332,8 +1332,9 @@ class MainGUI():
             imgui.begin_tooltip()
             imgui.push_text_wrap_pos(min(imgui.get_font_size() * 35, imgui.io.display_size.x))
             imgui.text(
-                "This game has new tags that F95Checker failed to recognize:\n"
-                + "\n".join(f" - {tag}" for tag in game.unknown_tags)
+                i18n.tr("This game has new tags that F95Checker failed to recognize:\n{0}").replace(
+                    "{0}", "\n".join(f" - {tag}" for tag in game.unknown_tags)
+                )
             )
             imgui.text(
                 "To copy them:\n"
@@ -5131,9 +5132,10 @@ class MainGUI():
                         }
                         utils.push_popup(
                             msgbox.msgbox, "Remove label",
-                            "You are removing this label from your list:\n" +
-                            f"{label.name}\n"
-                            "Are you sure you want to do this?",
+                            i18n.tr(
+                                "You are removing this label from your list:\n{0}\n"
+                                "Are you sure you want to do this?"
+                            ).replace("{0}", label.name),
                             MsgBox.warn,
                             buttons
                         )

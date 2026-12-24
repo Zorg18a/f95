@@ -516,8 +516,9 @@ def raise_f95zone_error(res: bytes | dict, return_login=False):
             if msg := res.get("msg"):
                 raise msgbox.Exc(
                     "F95zone API error",
-                    "The F95zone API returned an 'error' status with the following message:\n"
-                    f"{msg}",
+                    i18n.tr(
+                        "The F95zone API returned an 'error' status with the following message:\n{0}"
+                    ).replace("{0}", str(msg)),
                     MsgBox.error,
                     more=more
                 )
@@ -533,8 +534,9 @@ def raise_f95zone_error(res: bytes | dict, return_login=False):
                     )
                 raise msgbox.Exc(
                     "F95zone API error",
-                    "The F95zone API returned an 'error' status with the following messages:\n"
-                    " - " + "\n - ".join(errors),
+                    i18n.tr(
+                        "The F95zone API returned an 'error' status with the following messages:\n - {0}"
+                    ).replace("{0}", "\n - ".join(errors)),
                     MsgBox.error,
                     more=more
                 )

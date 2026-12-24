@@ -753,10 +753,12 @@ def remove_game(*games: Game, bypass_confirm=False):
             f"{icons.cancel} No": None
         }
         utils.push_popup(
-            msgbox.msgbox, f"Remove game{'' if len(games) == 1 else 's'}",
-            f"You are removing {'this game' if len(games) == 1 else 'these games'} from your list:\n" +
-            "\n".join(game.name for game in games) + "\n"
-            "Are you sure you want to do this?",
+            msgbox.msgbox, "Remove game" if len(games) == 1 else "Remove games",
+            i18n.tr(
+                "You are removing this game from your list:\n{0}\nAre you sure you want to do this?"
+                if len(games) == 1 else
+                "You are removing these games from your list:\n{0}\nAre you sure you want to do this?"
+            ).replace("{0}", "\n".join(game.name for game in games)),
             MsgBox.warn,
             buttons
         )

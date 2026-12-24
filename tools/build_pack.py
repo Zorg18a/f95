@@ -35,6 +35,22 @@ import extract_strings  # noqa: E402
 ROOT = extract_strings.ROOT
 LANG_DIR = extract_strings.LANG_DIR
 
+# Keys that are correct but can not be found by the static extractor: they are
+# assembled at runtime (icon glyph + label, ``x or "Never"``, i18n.trf arguments
+# passed through a variable...).  ``--check`` reports them as informational
+# instead of as unknown keys.
+RUNTIME_ONLY_KEYS = {
+    "Never",
+    "{0} Changelog###changelog",
+    "{0} Custom###custom",
+    "{0} Description###description",
+    "{0} Downloads###downloads",
+    "{0} Notes###notes",
+    "{0} Reviews###reviews",
+    "{0} Tags###tags",
+    "{0} Timeline###timeline",
+}
+
 # Extra strings that are not passed to imgui directly but still reach the
 # screen (enum display names, tray menu, canvas text...).  They are translated
 # explicitly in the code with ``i18n.tr()``.
@@ -391,8 +407,11 @@ def check(entries: list[dict], language: str) -> int:
     problems = 0
     for key, value in pack.items():
         if key not in known:
-            print(f"unknown key (not found in the source): {key!r}")
-            problems += 1
+            if key in RUNTIME_ONLY_KEYS:
+                print(f"info: runtime-only key (assembled in code): {key!r}")
+            else:
+                print(f"unknown key (not found in the source): {key!r}")
+                problems += 1
             continue
         if isinstance(value, dict):
             for form in ("one", "few", "many"):

@@ -195,7 +195,6 @@
     "Whether to include a banner image when sending desktop notifications for updates.": "Добавлять изображение-баннер в системные уведомления об обновлениях.",
     "Wine/Proton runners": "Раннеры Wine/Proton",
     "With this enabled links will first be downloaded by F95Checker and then opened as simple HTML files in your browser. This might be useful if you use private mode because the page will load as if you were logged in, allowing you to see links and spoiler content without actually logging in.": "Если включено, ссылки сначала скачиваются F95Checker, а затем открываются как простые HTML-файлы в вашем браузере. Это может пригодиться при использовании приватного режима: страница загрузится так, как будто вы вошли на сайт, и вы увидите ссылки и спойлеры, не выполняя вход.",
-    "You are removing this label from your list:\n{0}\nAre you sure you want to do this?": "Вы удаляете эту метку из своего списка:\n{0}\nВы уверены, что хотите это сделать?",
     "You have reached the maximum number (63) of labels.": "Вы достигли максимального числа меток (63).",
     "Zoom area:": "Область увеличения:",
     "Zoom on hover:": "Увеличение при наведении:",

@@ -88,6 +88,23 @@ class TranslateTest(unittest.TestCase):
         # Untranslated labels stay exactly as they are
         self.assertEqual(self.language.translate_label("Some Game"), "Some Game")
 
+    def test_placeholder_inside_first_word(self):
+        # "Thread{0} not found" -> the plural "s" is a second placeholder that
+        # russian does not need; both the singular and plural forms must match.
+        self.assertEqual(self.language.translate("Thread not found"), "Тема не найдена")
+        self.assertEqual(self.language.translate("Threads not found"), "Тема не найдена")
+
+    def test_icon_labels_keep_the_glyph(self):
+        # Tab labels are built as ``icons.x + " Changelog###changelog"``
+        self.assertEqual(
+            self.language.translate("\ue0d7 Changelog###changelog"),
+            "\ue0d7 Журнал изменений###changelog",
+        )
+
+    def test_singular_and_plural_titles(self):
+        self.assertEqual(self.language.translate("Remove game"), "Удалить игру")
+        self.assertEqual(self.language.translate("Remove games"), "Удалить игры")
+
     def test_cache_returns_same_result(self):
         first = self.language.translate("Settings")
         second = self.language.translate("Settings")

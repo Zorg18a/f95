@@ -107,6 +107,13 @@ HELPER_FUNCS: dict[str, tuple[int, ...]] = {
     "show_error": (0, 1),
 }
 
+# Explicit translation calls: the first argument is the english source text.
+TRANSLATE_FUNCS: dict[str, tuple[int, ...]] = {
+    "tr": (0,),
+    "trf": (0,),
+    "tr_pos": (0,),
+}
+
 # Strings that are never interface text.
 IGNORED_EXACT = {
     "",
@@ -197,6 +204,11 @@ def collect(path: pathlib.Path) -> list[dict]:
     found: list[dict] = []
 
     def add(node: ast.AST, kind: str, call: ast.AST) -> None:
+        # Conditional literals ("a" if cond else "b") hold one string per branch.
+        if isinstance(node, ast.IfExp):
+            add(node.body, kind, call)
+            add(node.orelse, kind, call)
+            return
         # Only literals and f-strings can be matched against a language pack;
         # anything more complex is translated explicitly in the code instead.
         if not isinstance(node, (ast.Constant, ast.JoinedStr)):
@@ -223,6 +235,8 @@ def collect(path: pathlib.Path) -> list[dict]:
             module = ast.unparse(func.value)
             if module.endswith("imgui") or module == "im":
                 indexes = TEXT_FUNCS.get(name)
+            elif module.endswith("i18n"):
+                indexes = TRANSLATE_FUNCS.get(name)
             elif module.endswith(("utils", "msgbox", "notification_proc", "api")):
                 indexes = HELPER_FUNCS.get(name)
             else:
