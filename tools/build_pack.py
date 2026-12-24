@@ -35,6 +35,25 @@ import extract_strings  # noqa: E402
 ROOT = extract_strings.ROOT
 LANG_DIR = extract_strings.LANG_DIR
 
+# Source strings that are intentionally left in english: imgui ids, version
+# dumps and technical separators.  They are reported as info, not as problems.
+TECHNICAL_KEYS = {
+    "{0}###{1}_finished",
+    "{0}###{1}_installed",
+    "{0}###move_tab_-1",
+    "F95Checker",
+    "Python {0}.{1}.{2}",
+    "OpenGL {0}.{1},  Py {2}",
+    "GLFW {0},  Py {1}",
+    "ImGui {0},  Py {1}",
+    "Qt {0},  Py {1}",
+    "{0} ({1})###tab_-1",
+    "{0} {1} ({2})###tab_{3}",
+    "{0}###label_sort_{1}",
+    "{0}CustomNone",
+    "\nDonor DDL:\n",
+}
+
 # Keys that are correct but can not be found by the static extractor: they are
 # assembled at runtime (icon glyph + label, ``x or "Never"``, i18n.trf arguments
 # passed through a variable...).  ``--check`` reports them as informational
@@ -426,14 +445,20 @@ def check(entries: list[dict], language: str) -> int:
             print(f"placeholder mismatch in '{key}': {value!r}")
             problems += 1
     missing = [entry for entry in entries if entry["text"] not in pack]
+    untranslated = [entry for entry in missing if entry["text"] not in TECHNICAL_KEYS]
     for entry in missing:
-        print(f"missing: {entry['file']}:{entry['line']}: {entry['text']!r}")
+        if entry["text"] in TECHNICAL_KEYS:
+            print(f"info: technical string, stays english: {entry['text']!r}")
+        else:
+            print(f"missing: {entry['file']}:{entry['line']}: {entry['text']!r}")
     total = len(entries)
     covered = total - len(missing)
     percent = (covered / total * 100) if total else 100.0
     print()
     print(f"{covered}/{total} strings translated ({percent:.1f}%)")
-    if problems or missing:
+    if untranslated:
+        print(f"{len(untranslated)} string(s) still missing ({len(missing) - len(untranslated)} technical)")
+    if problems or untranslated:
         return 1
     return 0
 
