@@ -11,6 +11,7 @@
     "(2/3) Extracting {0}...": "(2/3) Распаковка {0}...",
     "Abandoned": "Заброшен",
     "Added": "Добавлено",
+    "Added games": "Добавленные игры",
     "Added to the library": "Добавлено в библиотеку",
     "Added:": "Добавлено:",
     "Archived": "В архиве",
@@ -207,6 +208,16 @@
     "{0} Use URI": "{0} Выбрать URI",
     "{0} Version": "{0} Версия",
     "{0} Yes": "{0} Да",
+    "{0} duplicate game{1} not been re-added.": {
+      "few": "{0} дубликата игр не были добавлены повторно.",
+      "many": "{0} дубликатов игр не были добавлены повторно.",
+      "one": "{0} дубликат игры не был добавлен повторно."
+    },
+    "{0} new game{1} been added to your library.\nMake sure to refresh to grab all the game details.": {
+      "few": "В вашу библиотеку добавлены {0} новые игры.\nНе забудьте обновить, чтобы получить все данные об играх.",
+      "many": "В вашу библиотеку добавлено {0} новых игр.\nНе забудьте обновить, чтобы получить все данные об играх.",
+      "one": "В вашу библиотеку добавлена {0} новая игра.\nНе забудьте обновить, чтобы получить все данные об игре."
+    },
     "{0}Direct: Plain download link, retrieved with automated integrated browser\n": "{0}Direct: обычная ссылка на загрузку, получается автоматически через встроенный браузер\n",
     "{0}Forum: Link internal to F95zone, no special processing\n": "{0}Forum: ссылка внутри F95zone, без специальной обработки\n",
     "{0}Masked: CAPTCHA protected link, unmasked with automated integrated browser\n": "{0}Masked: ссылка под капчей, открывается автоматически через встроенный браузер\n"
