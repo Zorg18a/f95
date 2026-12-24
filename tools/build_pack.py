@@ -191,7 +191,7 @@ GROUPS = {
     "extra": "Strings translated explicitly in code",
 }
 
-SETTINGS_RANGE = (4560, 5860)  # gui.py lines of the settings tab
+SETTINGS_RANGE = (4560, 5960)  # gui.py lines of the settings tab
 
 
 def group_of(entry: dict) -> str:

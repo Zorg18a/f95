@@ -1,4 +1,17 @@
 {
   "$comment": "Generic dialogs, file picker, notifications, about tab",
-  "strings": {}
+  "strings": {
+    "Example filepicker": "Пример выбора файла",
+    "Filter...": "Фильтр...",
+    "More info": "Подробнее",
+    "Oops": "Ой",
+    "Path: ": "Путь: ",
+    "Pick a new file": "Выберите новый файл",
+    "Select icon": "Выбрать иконку",
+    "Selected:  {0}": "Выбрано:  {0}",
+    "Something went wrong! Click to view the error.": "Что-то пошло не так! Нажмите, чтобы увидеть ошибку.",
+    "{0} Clear": "{0} Очистить",
+    "{0} Icons": "{0} Иконки",
+    "{0} Paste": "{0} Вставить"
+  }
 }
