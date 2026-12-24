@@ -197,6 +197,10 @@ def collect(path: pathlib.Path) -> list[dict]:
     found: list[dict] = []
 
     def add(node: ast.AST, kind: str, call: ast.AST) -> None:
+        # Only literals and f-strings can be matched against a language pack;
+        # anything more complex is translated explicitly in the code instead.
+        if not isinstance(node, (ast.Constant, ast.JoinedStr)):
+            return
         template = template_of(node)
         if template is None or not is_translatable(template):
             return

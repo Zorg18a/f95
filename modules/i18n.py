@@ -139,7 +139,7 @@ class Template:
             pieces.append(re.escape(source[last:match.start()]))
             group = f"t{index}_{match.group(1)}"
             self.group_names.append(group)
-            pieces.append(f"(?P<{group}>.+?)")
+            pieces.append(f"(?P<{group}>.*?)")
             last = match.end()
         pieces.append(re.escape(source[last:]))
         self.pattern = re.compile("".join(pieces), re.DOTALL)

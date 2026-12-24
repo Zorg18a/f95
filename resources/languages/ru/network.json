@@ -1,7 +1,6 @@
 {
   "$comment": "F95zone / RPDL / GitHub requests and error messages",
   "strings": {
-    "\n\n{0}Do you want to view them?Do you want to view it?": "\n\nОткрыть {0}?",
     "(Allow it up to 3 minutes to finish up after)": "(Дайте ему до 3 минут, чтобы завершить работу)",
     "(DON'T reopen manually after the update!)": "(НЕ открывайте вручную после обновления!)",
     "Actions": "Действия",
@@ -117,11 +116,6 @@
       "few": "{0} элемента в вашей библиотеке получили обновления!",
       "many": "{0} элементов в вашей библиотеке получили обновления!",
       "one": "{0} элемент в вашей библиотеке получил обновления!"
-    },
-    "{0}Duplicate gamesAdded games": {
-      "few": "{0} игры",
-      "many": "{0} игр",
-      "one": "{0} игра"
     }
   }
 }
